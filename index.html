@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -9,12 +8,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap');
 
 :root{
- --wine:#501D27;
- --wine2:#35131b;
- --black:#0c0b0b;
- --cream:#eee8df;
- --muted:#b7aaa3;
- --gold:#c5a477;
+ --wine:#501D27;--wine2:#35131b;--black:#0c0b0b;
+ --cream:#eee8df;--muted:#b7aaa3;--gold:#c5a477;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -57,8 +52,6 @@ header{
 .dish-index{font-size:10px;color:var(--gold);letter-spacing:2px}
 .dish-price{font-size:13px;color:var(--gold);margin-top:8px}
 .dish-hint{font-size:10px;color:var(--muted);letter-spacing:1px;margin-top:8px}
-.featured-dish .dish-image{border:1px solid #76515a}
-.featured-dish .dish-name{color:#d8b88f}
 .restaurant-strip{background:var(--wine2);padding:100px 6%;margin-top:110px;display:flex;justify-content:space-between;align-items:center;gap:35px}
 .restaurant-strip h2{font:400 clamp(42px,6vw,75px) 'Cormorant Garamond',serif;margin:0}
 .text-button{border:1px solid #b99b80;color:var(--cream);background:transparent;padding:15px 25px;letter-spacing:2px;font-size:10px}
@@ -120,7 +113,6 @@ footer{padding:35px 6%;color:#8e817c;font-size:10px;letter-spacing:2px;display:f
 .card-form input{display:block;width:100%;margin-top:8px;padding:17px;background:#201619;border:1px solid #574047;color:white;outline:none}
 .card-form input:focus{border-color:var(--gold)}
 .card-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.demo-warning{border:1px solid #846d4f;padding:15px;color:#d9c4a8;font-size:11px;line-height:1.7;margin:20px 0}
 .success{text-align:center;padding:75px 10px}
 .check{width:90px;height:90px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:0 auto 30px;color:var(--gold);font-size:45px}
 .success h2{font:400 48px 'Cormorant Garamond',serif}
@@ -185,7 +177,7 @@ footer{padding:35px 6%;color:#8e817c;font-size:10px;letter-spacing:2px;display:f
  <section class="section" id="menu">
   <div class="section-top">
    <div><div class="section-kicker">GOODSTAKE / НАШ ВЫБОР</div><h2>МЕНЮ</h2></div>
-   <div class="section-number">01 — 11</div>
+   <div class="section-number">01 — 10</div>
   </div>
   <div class="menu-grid" id="menuGrid"></div>
  </section>
@@ -204,15 +196,15 @@ footer{padding:35px 6%;color:#8e817c;font-size:10px;letter-spacing:2px;display:f
    <div>
     <div class="section-kicker">GOODSTAKE / МЕНЮ</div>
     <h1 class="detail-title" id="detailTitle"></h1>
-    <p class="detail-description">Подробное описание этого блюда будет добавлено.</p>
+    <p class="detail-description" id="detailDescription"></p>
     <div class="detail-price" id="detailPrice"></div>
     <button class="gold-button" id="detailAdd">ДОБАВИТЬ В ЗАКАЗ</button>
    </div>
   </div>
   <div class="detail-extra">
-   <div><div class="extra-label">СОСТАВ</div><div class="extra-value">Будет добавлен</div></div>
-   <div><div class="extra-label">ВРЕМЯ ПРИГОТОВЛЕНИЯ</div><div class="extra-value">Уточняется</div></div>
-   <div><div class="extra-label">РЕКОМЕНДУЕМАЯ ПРОЖАРКА</div><div class="extra-value">На выбор</div></div>
+   <div><div class="extra-label">СОСТАВ</div><div class="extra-value" id="detailIngredients"></div></div>
+   <div><div class="extra-label">ВРЕМЯ ПРИГОТОВЛЕНИЯ</div><div class="extra-value" id="detailTime"></div></div>
+   <div><div class="extra-label">РЕКОМЕНДУЕМАЯ ПРОЖАРКА</div><div class="extra-value" id="detailDoneness"></div></div>
   </div>
  </div>
 </section>
@@ -279,22 +271,19 @@ footer{padding:35px 6%;color:#8e817c;font-size:10px;letter-spacing:2px;display:f
    </div>
 
    <div id="cardForm" class="hidden">
-    <div class="demo-warning">
-     ДЕМО-ОПЛАТА. Это визуальная имитация платежа. Не вводите настоящие банковские реквизиты. Поля принимают тестовый текст, данные не отправляются и не сохраняются.
-    </div>
     <div class="card-form">
      <label>НОМЕР КАРТЫ
-      <input id="cardNumber" type="text" placeholder="Любой тестовый номер" autocomplete="off">
+      <input id="cardNumber" type="text" placeholder="Номер карты" autocomplete="off">
      </label>
      <label>ИМЯ ВЛАДЕЛЬЦА
-      <input id="cardName" type="text" placeholder="TEST USER" autocomplete="off">
+      <input id="cardName" type="text" placeholder="Имя и фамилия" autocomplete="off">
      </label>
      <div class="card-row">
       <label>СРОК ДЕЙСТВИЯ
        <input id="cardExpiry" type="text" placeholder="MM/YY" autocomplete="off">
       </label>
       <label>CVV
-       <input id="cardCvv" type="text" placeholder="Любые символы" autocomplete="off">
+       <input id="cardCvv" type="text" placeholder="CVV" autocomplete="off">
       </label>
      </div>
     </div>
@@ -305,15 +294,14 @@ footer{padding:35px 6%;color:#8e817c;font-size:10px;letter-spacing:2px;display:f
 
   <div id="processingStep" class="hidden processing">
    <div class="loader"></div>
-   <h2>ОБРАБОТКА ОПЛАТЫ</h2>
+   <h2>ОБРАБОТКА</h2>
    <p class="form-note">Пожалуйста, подождите...</p>
   </div>
 
   <div id="successStep" class="hidden success">
    <div class="check">✓</div>
-   <h2 id="successTitle">ОПЛАТА УСПЕШНА</h2>
-   <p id="successMessage">Ваш заказ принят.</p>
-   <p class="form-note">Демонстрационная операция. Реальное списание денег не выполнялось.</p>
+   <h2 id="successTitle">ЗАКАЗ ПРИНЯТ</h2>
+   <p id="successMessage">Спасибо! Ваш заказ оформлен.</p>
    <button class="gold-button" onclick="closeCheckout();showPage('home')">НА ГЛАВНУЮ</button>
   </div>
 
@@ -328,21 +316,99 @@ footer{padding:35px 6%;color:#8e817c;font-size:10px;letter-spacing:2px;display:f
 
 <script>
 const dishes=[
- {name:"СТЕЙК, КОТОРОГО ЕЩЁ НЕ БЫЛО",img:"stakeosnova.jpg",price:3590},
- {name:"АСАДО СТЕЙК",img:"stake02.jpg",price:1890},
- {name:"МАЧО РИБАЙ СТЕЙК",img:"stake03.jpg",price:3290},
- {name:"ПИКАНЬЯ СТЕЙК",img:"stake04.jpg",price:2290},
- {name:"МАРУЧО СТЕЙК",img:"stake05.jpg",price:2590},
- {name:"КОВБОЙ СТЕЙК",img:"stake06.jpg",price:3690},
- {name:"ФИЛЕ СТЕЙК",img:"stake07.jpg",price:2790},
- {name:"ФИЛЕ ПРАЙМ СТЕЙК",img:"stake08.jpg",price:3390},
- {name:"РИБАЙ СТЕЙК RUSSO",img:"stake09.jpg",price:2990},
- {name:"НЬЮ-ЙОРК СТЕЙК",img:"stake10.jpg",price:2690},
- {name:"МАЧЕТЕ СТЕЙК",img:"stake11.jpg",price:2490}
+ {
+  name:"АСАДО СТЕЙК",
+  img:"stake02.jpg",
+  price:1890,
+  description:"Сочный стейк с насыщенным мясным вкусом и выразительной текстурой. Подходит тем, кто ценит настоящий вкус говядины.",
+  ingredients:"Говядина, морская соль, чёрный перец, розмарин.",
+  time:"25–30 минут",
+  doneness:"Medium"
+ },
+ {
+  name:"МАЧО РИБАЙ СТЕЙК",
+  img:"stake03.jpg",
+  price:3290,
+  description:"Мраморная говядина с нежной текстурой и насыщенным вкусом. При приготовлении жир равномерно пропитывает мясо.",
+  ingredients:"Говядина рибай, соль, чёрный перец, сливочное масло.",
+  time:"25–35 минут",
+  doneness:"Medium Rare"
+ },
+ {
+  name:"ПИКАНЬЯ СТЕЙК",
+  img:"stake04.jpg",
+  price:2290,
+  description:"Стейк с характерной жировой шапочкой, которая помогает сохранить сочность и раскрывает вкус мяса.",
+  ingredients:"Говядина, морская соль, чёрный перец, чеснок.",
+  time:"20–30 минут",
+  doneness:"Medium"
+ },
+ {
+  name:"МАРУЧО СТЕЙК",
+  img:"stake05.jpg",
+  price:2590,
+  description:"Выразительный мясной вкус, плотная текстура и аппетитная корочка после обжарки.",
+  ingredients:"Говядина, соль, перец, тимьян, чесночное масло.",
+  time:"25–30 минут",
+  doneness:"Medium"
+ },
+ {
+  name:"КОВБОЙ СТЕЙК",
+  img:"stake06.jpg",
+  price:3690,
+  description:"Большой стейк на кости с насыщенным ароматом и ярким вкусом. Настоящая классика для любителей мяса.",
+  ingredients:"Говядина на кости, морская соль, перец, розмарин.",
+  time:"35–45 минут",
+  doneness:"Medium Rare"
+ },
+ {
+  name:"ФИЛЕ СТЕЙК",
+  img:"stake07.jpg",
+  price:2790,
+  description:"Нежный стейк с деликатной текстурой. Отличается мягкостью и аккуратным, чистым вкусом.",
+  ingredients:"Говяжья вырезка, соль, перец, сливочное масло.",
+  time:"20–25 минут",
+  doneness:"Medium Rare"
+ },
+ {
+  name:"ФИЛЕ ПРАЙМ СТЕЙК",
+  img:"stake08.jpg",
+  price:3390,
+  description:"Отборная вырезка с нежной структурой и деликатной мраморностью. Мягкий вкус и приятная сочность.",
+  ingredients:"Премиальная говядина, соль, перец, тимьян.",
+  time:"20–30 минут",
+  doneness:"Medium Rare"
+ },
+ {
+  name:"РИБАЙ СТЕЙК RUSSO",
+  img:"stake09.jpg",
+  price:2990,
+  description:"Сочный рибай с ярким ароматом обжаренного мяса и характерной мраморностью.",
+  ingredients:"Говядина рибай, морская соль, чёрный перец, чеснок.",
+  time:"25–35 минут",
+  doneness:"Medium"
+ },
+ {
+  name:"НЬЮ-ЙОРК СТЕЙК",
+  img:"stake10.jpg",
+  price:2690,
+  description:"Стейк с плотной текстурой и насыщенным говяжьим вкусом. Отличается выразительной корочкой.",
+  ingredients:"Говядина, морская соль, перец, розмарин.",
+  time:"20–30 минут",
+  doneness:"Medium"
+ },
+ {
+  name:"МАЧЕТЕ СТЕЙК",
+  img:"stake11.jpg",
+  price:2490,
+  description:"Яркий мясной вкус, волокнистая структура и аппетитная обжарка. Для тех, кто любит характерные стейки.",
+  ingredients:"Говядина, соль, чёрный перец, чесночное масло.",
+  time:"20–25 минут",
+  doneness:"Medium"
+ }
 ];
 
 let cart=[];
-let currentDish=0;
 let payment="cash";
 let processingTimer=null;
 
@@ -351,7 +417,7 @@ const grid=document.getElementById('menuGrid');
 
 dishes.forEach((dish,i)=>{
  const card=document.createElement('article');
- card.className='dish'+(i===0?' featured-dish':'');
+ card.className='dish';
  card.innerHTML=`
   <div class="dish-image"><img src="${dish.img}" alt="${dish.name}" loading="lazy"></div>
   <div class="dish-meta">
@@ -385,12 +451,15 @@ function goMenu(){
  setTimeout(()=>document.getElementById('menu').scrollIntoView({behavior:'smooth'}),100);
 }
 function openDish(i){
- currentDish=i;
  const d=dishes[i];
  document.getElementById('detailTitle').textContent=d.name;
  document.getElementById('detailPhoto').src=d.img;
  document.getElementById('detailBg').style.backgroundImage=`url("${d.img}")`;
+ document.getElementById('detailDescription').textContent=d.description;
  document.getElementById('detailPrice').textContent=money(d.price);
+ document.getElementById('detailIngredients').textContent=d.ingredients;
+ document.getElementById('detailTime').textContent=d.time;
+ document.getElementById('detailDoneness').textContent=d.doneness;
  document.getElementById('detailAdd').onclick=()=>addToCart(i);
  showPage('detailPage');
 }
@@ -459,11 +528,11 @@ function resetCheckout(){
  });
  document.getElementById('addressStep').classList.remove('hidden');
  document.getElementById('cardForm').classList.add('hidden');
- document.getElementById('cardNumber').value='';
- document.getElementById('cardName').value='';
- document.getElementById('cardExpiry').value='';
- document.getElementById('cardCvv').value='';
+ clearCardFields();
  payment='cash';
+ document.querySelectorAll('.pay-option').forEach(x=>x.classList.remove('selected'));
+ document.querySelector('.pay-option').classList.add('selected');
+ document.getElementById('payButton').textContent='ПОДТВЕРДИТЬ ЗАКАЗ';
 }
 function closeCheckout(){
  clearTimeout(processingTimer);
@@ -482,6 +551,12 @@ function toPayment(){
    return;
   }
  }
+ if(!cart.length){
+  alert('Сначала добавьте блюдо в заказ.');
+  closeCheckout();
+  openCart();
+  return;
+ }
  document.getElementById('addressStep').classList.add('hidden');
  document.getElementById('paymentStep').classList.remove('hidden');
  updateCart();
@@ -494,42 +569,36 @@ function choosePay(value,element){
  const button=document.getElementById('payButton');
  if(value==='card'){
   cardForm.classList.remove('hidden');
-  button.textContent='ОПЛАТИТЬ';
+  button.textContent='ПОДТВЕРДИТЬ';
  }else{
   cardForm.classList.add('hidden');
   button.textContent='ПОДТВЕРДИТЬ ЗАКАЗ';
  }
 }
+function clearCardFields(){
+ ['cardNumber','cardName','cardExpiry','cardCvv'].forEach(id=>{
+  document.getElementById(id).value='';
+ });
+}
 function confirmPayment(){
- if(payment==='card'){
-  // Значения полей намеренно не считываются и не отправляются.
-  // Форма является только визуальной демонстрацией.
-  document.getElementById('paymentStep').classList.add('hidden');
-  document.getElementById('processingStep').classList.remove('hidden');
+ document.getElementById('paymentStep').classList.add('hidden');
+ document.getElementById('processingStep').classList.remove('hidden');
 
-  processingTimer=setTimeout(()=>{
-   document.getElementById('processingStep').classList.add('hidden');
-   document.getElementById('successStep').classList.remove('hidden');
-   document.getElementById('successTitle').textContent='ОПЛАТА УСПЕШНА';
-   document.getElementById('successMessage').textContent='Демонстрационный платёж успешно завершён. Ваш заказ принят!';
-   clearCardFields();
-   cart=[];
-   updateCart();
-  },2200);
- }else{
-  document.getElementById('paymentStep').classList.add('hidden');
+ processingTimer=setTimeout(()=>{
+  document.getElementById('processingStep').classList.add('hidden');
   document.getElementById('successStep').classList.remove('hidden');
-  document.getElementById('successTitle').textContent='ЗАКАЗ ПРИНЯТ';
-  document.getElementById('successMessage').textContent='Ожидайте, ваш заказ приедет в течение 30 минут.';
+
+  if(payment==='card'){
+   document.getElementById('successTitle').textContent='ЗАКАЗ ПРИНЯТ';
+   document.getElementById('successMessage').textContent='Спасибо! Ваш заказ оформлен.';
+   clearCardFields();
+  }else{
+   document.getElementById('successTitle').textContent='ЗАКАЗ ПРИНЯТ';
+   document.getElementById('successMessage').textContent='Ожидайте, ваш заказ приедет в течение 30 минут.';
+  }
   cart=[];
   updateCart();
- }
-}
-function clearCardFields(){
- document.getElementById('cardNumber').value='';
- document.getElementById('cardName').value='';
- document.getElementById('cardExpiry').value='';
- document.getElementById('cardCvv').value='';
+ },2200);
 }
 updateCart();
 </script>

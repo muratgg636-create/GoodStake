@@ -18,57 +18,32 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
- margin:0;background:var(--black);color:var(--cream);
- font-family:Manrope,Arial,sans-serif;
-}
+body{margin:0;background:var(--black);color:var(--cream);font-family:Manrope,Arial,sans-serif}
 button,input{font:inherit}
 button{cursor:pointer}
 header{
  position:absolute;z-index:20;top:0;left:0;width:100%;
- padding:28px 5%;display:flex;justify-content:space-between;
- align-items:center;
+ padding:28px 5%;display:flex;justify-content:space-between;align-items:center
 }
 .brand{cursor:pointer}
-.brand-name{
- font-family:'Cormorant Garamond',serif;font-size:34px;
- letter-spacing:5px;font-weight:600;
-}
+.brand-name{font:600 34px 'Cormorant Garamond',serif;letter-spacing:5px}
 .brand-sub{font-size:9px;letter-spacing:2px;color:#d0b9a9;margin-top:3px}
-.menu-toggle{
- background:none;border:0;width:42px;height:36px;
- display:flex;flex-direction:column;justify-content:center;gap:7px;
-}
+.menu-toggle{background:none;border:0;width:42px;height:36px;display:flex;flex-direction:column;justify-content:center;gap:7px}
 .menu-toggle span{height:1px;background:white;width:32px;display:block}
-.hero{
- min-height:100vh;background:var(--wine);position:relative;
- display:flex;align-items:flex-end;overflow:hidden;padding:0 6% 9%;
-}
+.hero{min-height:100vh;background:var(--wine);position:relative;display:flex;align-items:flex-end;overflow:hidden;padding:0 6% 9%}
 .hero:before{
  content:"";position:absolute;inset:0;
- background:linear-gradient(90deg,rgba(30,8,13,.4),rgba(30,8,13,.08)),
- url('stakeosnova.jpg') center/cover no-repeat;
- opacity:.75;
+ background:linear-gradient(90deg,rgba(30,8,13,.4),rgba(30,8,13,.08)),url('stakeosnova.jpg') center/cover no-repeat;
+ opacity:.75
 }
-.hero:after{
- content:"";position:absolute;inset:0;
- background:linear-gradient(0deg,rgba(20,5,9,.65),transparent 65%);
-}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,5,9,.65),transparent 65%)}
 .hero-content{position:relative;z-index:1;max-width:900px}
-.eyebrow{font-size:10px;letter-spacing:4px;color:#d7bca9;margin-bottom:20px}
-.hero h1{
- font-family:'Cormorant Garamond',serif;font-weight:400;
- font-size:clamp(54px,9vw,120px);line-height:.85;
- margin:0;letter-spacing:-2px;
-}
+.eyebrow,.section-kicker{font-size:10px;letter-spacing:4px;color:#d7bca9}
+.hero h1{font:400 clamp(54px,9vw,120px)/.85 'Cormorant Garamond',serif;margin:20px 0 0;letter-spacing:-2px}
 .hero-note{margin-top:24px;color:#e3d2c8;font-size:12px;letter-spacing:2px}
 .section{padding:110px 6%}
 .section-top{display:flex;justify-content:space-between;align-items:end;margin-bottom:55px}
-.section-kicker{font-size:10px;letter-spacing:4px;color:var(--gold)}
-.section h2{
- font:400 clamp(42px,6vw,76px)/.95 'Cormorant Garamond',serif;
- margin:12px 0 0;
-}
+.section h2{font:400 clamp(42px,6vw,76px)/.95 'Cormorant Garamond',serif;margin:12px 0 0}
 .section-number{font:400 16px 'Cormorant Garamond',serif;color:var(--gold)}
 .menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:55px 28px}
 .dish{cursor:pointer;min-width:0}
@@ -77,144 +52,90 @@ header{
 .dish-image img{width:100%;height:100%;object-fit:cover;transition:transform .8s;display:block}
 .dish:hover img{transform:scale(1.045)}
 .dish-image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.2),transparent 55%)}
-.dish-meta{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.dish-meta{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-top:18px}
 .dish-name{font:500 27px 'Cormorant Garamond',serif;letter-spacing:.5px}
 .dish-index{font-size:10px;color:var(--gold);letter-spacing:2px}
+.dish-price{font-size:13px;color:var(--gold);margin-top:8px}
 .dish-hint{font-size:10px;color:var(--muted);letter-spacing:1px;margin-top:8px}
 .featured-dish .dish-image{border:1px solid #76515a}
 .featured-dish .dish-name{color:#d8b88f}
-.restaurant-strip{
- background:var(--wine2);padding:100px 6%;margin-top:110px;
- display:flex;justify-content:space-between;align-items:center;gap:35px;
-}
+.restaurant-strip{background:var(--wine2);padding:100px 6%;margin-top:110px;display:flex;justify-content:space-between;align-items:center;gap:35px}
 .restaurant-strip h2{font:400 clamp(42px,6vw,75px) 'Cormorant Garamond',serif;margin:0}
-.text-button{
- border:1px solid #b99b80;color:var(--cream);background:transparent;
- padding:15px 25px;letter-spacing:2px;font-size:10px;
-}
+.text-button{border:1px solid #b99b80;color:var(--cream);background:transparent;padding:15px 25px;letter-spacing:2px;font-size:10px}
 .text-button:hover{background:#b99b80;color:#1b1111}
 footer{padding:35px 6%;color:#8e817c;font-size:10px;letter-spacing:2px;display:flex;justify-content:space-between}
-.overlay{
- position:fixed;inset:0;background:rgba(0,0,0,.65);
- z-index:40;opacity:0;visibility:hidden;transition:.35s;
-}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:40;opacity:0;visibility:hidden;transition:.35s}
 .overlay.show{opacity:1;visibility:visible}
-.side-menu{
- position:fixed;z-index:41;right:0;top:0;height:100%;
- width:min(440px,90%);background:#160e10;
- padding:35px 40px;transform:translateX(100%);transition:.4s;
- display:flex;flex-direction:column;
-}
+.side-menu{position:fixed;z-index:41;right:0;top:0;height:100%;width:min(440px,90%);background:#160e10;padding:35px 40px;transform:translateX(100%);transition:.4s;display:flex;flex-direction:column}
 .side-menu.show{transform:translateX(0)}
-.close{
- align-self:flex-end;background:none;border:0;color:white;
- font-size:30px;font-weight:200;
-}
+.close{align-self:flex-end;background:none;border:0;color:white;font-size:30px;font-weight:200}
 .side-links{display:flex;flex-direction:column;gap:30px;margin-top:75px}
-.side-links button{
- text-align:left;background:none;border:0;color:var(--cream);
- font:400 35px 'Cormorant Garamond',serif;
-}
+.side-links button{text-align:left;background:none;border:0;color:var(--cream);font:400 35px 'Cormorant Garamond',serif}
 .side-links button:hover{color:var(--gold)}
-.cart-button{
- position:fixed;z-index:25;right:5%;bottom:25px;
- border:1px solid #b99b80;background:#1a1012;color:white;
- padding:14px 20px;font-size:10px;letter-spacing:2px;
-}
+.cart-button{position:fixed;z-index:25;right:5%;bottom:25px;border:1px solid #b99b80;background:#1a1012;color:white;padding:14px 20px;font-size:10px;letter-spacing:2px}
 .cart-count{color:var(--gold);margin-left:8px}
 .page{display:none;min-height:100vh}
 .page.active{display:block}
-.detail-page{
- position:relative;min-height:100vh;padding:145px 7% 80px;
- background:#241519;overflow:hidden;
-}
-.detail-bg{
- position:absolute;inset:0;opacity:.22;
- background-position:center;background-size:cover;
- filter:brightness(.7);
-}
+.detail-page{position:relative;min-height:100vh;padding:145px 7% 80px;background:#241519;overflow:hidden}
+.detail-bg{position:absolute;inset:0;opacity:.22;background-position:center;background-size:cover;filter:brightness(.7)}
 .detail-content{position:relative;z-index:1;max-width:1150px;margin:auto}
-.back{
- border:0;background:none;color:#d3b99e;letter-spacing:2px;
- font-size:10px;margin-bottom:45px;padding:0;
-}
+.back{border:0;background:none;color:#d3b99e;letter-spacing:2px;font-size:10px;margin-bottom:45px;padding:0}
 .detail-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center}
 .detail-photo{width:100%;height:470px;object-fit:cover;opacity:.9}
 .detail-title{font:400 clamp(45px,6vw,76px)/.95 'Cormorant Garamond',serif;margin:0 0 22px}
 .detail-description{color:#c1b2aa;line-height:1.9;font-size:13px}
 .detail-price{font:400 30px 'Cormorant Garamond',serif;color:var(--gold);margin:30px 0}
-.gold-button{
- background:var(--gold);border:0;color:#171010;
- padding:17px 25px;font-size:10px;letter-spacing:2px;
-}
+.gold-button{background:var(--gold);border:0;color:#171010;padding:17px 25px;font-size:10px;letter-spacing:2px}
 .gold-button:hover{background:#e0c49f}
-.detail-extra{
- border-top:1px solid #60434a;margin-top:75px;padding-top:35px;
- display:grid;grid-template-columns:repeat(3,1fr);gap:25px;
-}
+.detail-extra{border-top:1px solid #60434a;margin-top:75px;padding-top:35px;display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
 .extra-label{font-size:9px;color:var(--gold);letter-spacing:2px}
 .extra-value{font:400 22px 'Cormorant Garamond',serif;margin-top:10px}
-.restaurant-page{
- min-height:100vh;padding:145px 6% 80px;position:relative;
- background:var(--wine);
-}
-.restaurant-page:before{
- content:"";position:absolute;inset:0;
- background:url('stakeosnova.jpg') center/cover fixed;
- opacity:.17;
-}
+.restaurant-page{min-height:100vh;padding:145px 6% 80px;position:relative;background:var(--wine)}
+.restaurant-page:before{content:"";position:absolute;inset:0;background:url('stakeosnova.jpg') center/cover fixed;opacity:.17}
 .restaurant-inner{position:relative;z-index:1}
-.restaurant-gallery{
- display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:15px;margin-top:45px;
-}
+.restaurant-gallery{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:15px;margin-top:45px}
 .restaurant-gallery img{width:100%;height:270px;object-fit:cover}
 .restaurant-gallery img:first-child{grid-row:span 2;height:555px}
-.cart-panel,.checkout-panel{
- position:fixed;z-index:60;inset:0;background:#100b0c;
- display:none;overflow:auto;padding:45px 7%;
-}
+.cart-panel,.checkout-panel{position:fixed;z-index:60;inset:0;background:#100b0c;display:none;overflow:auto;padding:45px 7%}
 .cart-panel.show,.checkout-panel.show{display:block}
 .panel-inner{max-width:650px;margin:35px auto}
 .panel-title{font:400 52px 'Cormorant Garamond',serif;margin:0 0 35px}
-.cart-line{
- display:flex;justify-content:space-between;gap:15px;
- padding:17px 0;border-bottom:1px solid #49343a;
-}
-.cart-line button{background:none;border:0;color:#d0a47c}
-.quantity{display:flex;gap:12px;align-items:center}
-.quantity button{font-size:18px}
+.cart-line{display:flex;justify-content:space-between;gap:15px;padding:17px 0;border-bottom:1px solid #49343a}
+.quantity{display:flex;gap:12px;align-items:center;white-space:nowrap}
+.quantity button{background:none;border:0;color:var(--gold);font-size:18px}
+.cart-line-name{font-size:13px}
+.cart-line-price{font-size:12px;color:var(--gold);margin-top:5px}
+.cart-total{display:flex;justify-content:space-between;margin:28px 0;font-size:15px}
+.cart-total strong{color:var(--gold)}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.form-grid input{
- width:100%;padding:17px;background:#201619;border:1px solid #574047;
- color:white;outline:none;
-}
+.form-grid input{width:100%;padding:17px;background:#201619;border:1px solid #574047;color:white;outline:none;border-radius:0}
 .form-grid input:focus{border-color:var(--gold)}
 .form-grid .wide{grid-column:1/-1}
 .form-note{font-size:11px;color:#9e8e88;line-height:1.7;margin:20px 0}
-.pay-option{
- display:flex;justify-content:space-between;align-items:center;
- padding:20px;border:1px solid #574047;margin:12px 0;cursor:pointer;
-}
+.pay-option{display:flex;justify-content:space-between;align-items:center;padding:20px;border:1px solid #574047;margin:12px 0;cursor:pointer}
 .pay-option.selected{border-color:var(--gold);background:#24191b}
 .pay-option.disabled{opacity:.35;cursor:not-allowed}
-.success{text-align:center;padding:80px 10px}
-.check{
- width:90px;height:90px;border:1px solid var(--gold);border-radius:50%;
- display:grid;place-items:center;margin:0 auto 30px;
- color:var(--gold);font-size:45px;
-}
+.card-form{display:grid;gap:16px;margin:25px 0}
+.card-form label{font-size:10px;letter-spacing:1px;color:#c5b7af}
+.card-form input{display:block;width:100%;margin-top:8px;padding:17px;background:#201619;border:1px solid #574047;color:white;outline:none}
+.card-form input:focus{border-color:var(--gold)}
+.card-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.demo-warning{border:1px solid #846d4f;padding:15px;color:#d9c4a8;font-size:11px;line-height:1.7;margin:20px 0}
+.success{text-align:center;padding:75px 10px}
+.check{width:90px;height:90px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:0 auto 30px;color:var(--gold);font-size:45px}
 .success h2{font:400 48px 'Cormorant Garamond',serif}
 .success p{color:#c5b7af;line-height:1.8}
 .hidden{display:none!important}
+.processing{text-align:center;padding:100px 10px}
+.loader{width:55px;height:55px;border:2px solid #574047;border-top-color:var(--gold);border-radius:50%;margin:0 auto 30px;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.processing h2{font:400 36px 'Cormorant Garamond',serif}
 @media(max-width:700px){
- header{padding:22px 6%}
- .brand-name{font-size:28px}
+ header{padding:22px 6%}.brand-name{font-size:28px}
  .hero{min-height:90vh;padding-bottom:13%}
- .section{padding:75px 6%}
- .section-top{margin-bottom:35px}
+ .section{padding:75px 6%}.section-top{margin-bottom:35px}
  .menu-grid{grid-template-columns:1fr;gap:35px}
- .dish:nth-child(even){transform:none}
- .dish-image{height:290px}
+ .dish:nth-child(even){transform:none}.dish-image{height:290px}
  .dish-name{font-size:25px}
  .restaurant-strip{margin-top:60px;padding:65px 6%;display:block}
  .restaurant-strip .text-button{margin-top:25px}
@@ -240,9 +161,7 @@ footer{padding:35px 6%;color:#8e817c;font-size:10px;letter-spacing:2px;display:f
   <div class="brand-name">GOODSTAKE</div>
   <div class="brand-sub">СТЕЙК, ЗА КОТОРЫМ ХОЧЕТСЯ ВЕРНУТЬСЯ</div>
  </div>
- <button class="menu-toggle" onclick="openMenu()" aria-label="Открыть меню">
-  <span></span><span></span><span></span>
- </button>
+ <button class="menu-toggle" onclick="openMenu()" aria-label="Открыть меню"><span></span><span></span><span></span></button>
 </header>
 
 <div class="overlay" id="overlay" onclick="closeMenu()"></div>
@@ -263,23 +182,15 @@ footer{padding:35px 6%;color:#8e817c;font-size:10px;letter-spacing:2px;display:f
    <div class="hero-note">МЯСО. ОГОНЬ. ХАРАКТЕР.</div>
   </div>
  </section>
-
  <section class="section" id="menu">
   <div class="section-top">
-   <div>
-    <div class="section-kicker">GOODSTAKE / НАШ ВЫБОР</div>
-    <h2>МЕНЮ</h2>
-   </div>
+   <div><div class="section-kicker">GOODSTAKE / НАШ ВЫБОР</div><h2>МЕНЮ</h2></div>
    <div class="section-number">01 — 11</div>
   </div>
   <div class="menu-grid" id="menuGrid"></div>
  </section>
-
  <section class="restaurant-strip">
-  <div>
-   <div class="section-kicker">GOODSTAKE EXPERIENCE</div>
-   <h2>Место, где мясо<br>становится искусством.</h2>
-  </div>
+  <div><div class="section-kicker">GOODSTAKE EXPERIENCE</div><h2>Место, где мясо<br>становится искусством.</h2></div>
   <button class="text-button" onclick="showPage('restaurant')">О РЕСТОРАНЕ ↗</button>
  </section>
 </main>
@@ -294,7 +205,7 @@ footer{padding:35px 6%;color:#8e817c;font-size:10px;letter-spacing:2px;display:f
     <div class="section-kicker">GOODSTAKE / МЕНЮ</div>
     <h1 class="detail-title" id="detailTitle"></h1>
     <p class="detail-description">Подробное описание этого блюда будет добавлено.</p>
-    <div class="detail-price">Цена уточняется</div>
+    <div class="detail-price" id="detailPrice"></div>
     <button class="gold-button" id="detailAdd">ДОБАВИТЬ В ЗАКАЗ</button>
    </div>
   </div>
@@ -310,10 +221,8 @@ footer{padding:35px 6%;color:#8e817c;font-size:10px;letter-spacing:2px;display:f
  <div class="restaurant-inner">
   <button class="back" onclick="showPage('home')">← НА ГЛАВНУЮ</button>
   <div class="section-kicker">GOODSTAKE / SPACE</div>
-  <h1 class="section" style="padding:15px 0 0;font:400 clamp(55px,8vw,100px) 'Cormorant Garamond',serif">РЕСТОРАН</h1>
-  <p style="max-width:550px;line-height:1.9;color:#d3c4bc;font-size:13px">
-   Пространство GOODSTAKE. Атмосфера, в которой главное место занимает вкус.
-  </p>
+  <h1 style="font:400 clamp(55px,8vw,100px) 'Cormorant Garamond',serif">РЕСТОРАН</h1>
+  <p style="max-width:550px;line-height:1.9;color:#d3c4bc;font-size:13px">Пространство GOODSTAKE. Атмосфера, в которой главное место занимает вкус.</p>
   <div class="restaurant-gallery">
    <img src="restaurant-01.jpg" alt="Интерьер ресторана">
    <img src="restaurant-02.jpg" alt="Интерьер ресторана">
@@ -330,15 +239,16 @@ footer{padding:35px 6%;color:#8e817c;font-size:10px;letter-spacing:2px;display:f
   <button class="back" onclick="closeCart()">← НАЗАД</button>
   <h2 class="panel-title">ВАШ ЗАКАЗ</h2>
   <div id="cartItems"></div>
-  <p class="form-note">Стоимость блюд будет указана после добавления реальных цен.</p>
+  <div class="cart-total"><span>ИТОГО</span><strong id="cartTotal">0 ₽</strong></div>
   <button class="gold-button" onclick="startDelivery()">ПЕРЕЙТИ К ОФОРМЛЕНИЮ</button>
  </div>
 </section>
 
 <section class="checkout-panel" id="checkoutPanel">
  <div class="panel-inner">
-  <button class="back" onclick="closeCheckout()">← НАЗАД</button>
+
   <div id="addressStep">
+   <button class="back" onclick="closeCheckout()">← НАЗАД</button>
    <div class="section-kicker">GOODSTAKE / ДОСТАВКА</div>
    <h2 class="panel-title">АДРЕС ДОСТАВКИ</h2>
    <div class="form-grid">
@@ -346,35 +256,67 @@ footer{padding:35px 6%;color:#8e817c;font-size:10px;letter-spacing:2px;display:f
     <input id="street" class="wide" placeholder="Улица и дом">
     <input id="flat" placeholder="Квартира">
     <input id="entrance" placeholder="Подъезд">
-    <input id="floor" placeholder="Этаж" class="wide">
+    <input id="floor" class="wide" placeholder="Этаж">
    </div>
-   <p class="form-note">Пожалуйста, заполните адрес, чтобы продолжить оформление.</p>
+   <p class="form-note">Укажите адрес доставки.</p>
    <button class="gold-button" onclick="toPayment()">ПРОДОЛЖИТЬ</button>
   </div>
 
   <div id="paymentStep" class="hidden">
+   <button class="back" onclick="backToAddress()">← НАЗАД</button>
    <div class="section-kicker">GOODSTAKE / ОФОРМЛЕНИЕ</div>
    <h2 class="panel-title">ОПЛАТА</h2>
-   <div class="pay-option selected" onclick="choosePay('При получении',this)">
+   <div class="cart-total"><span>К оплате</span><strong id="paymentTotal">0 ₽</strong></div>
+
+   <div class="pay-option selected" onclick="choosePay('cash',this)">
     <span>При получении</span><span>✓</span>
    </div>
-   <div class="pay-option" onclick="choosePay('Карта',this)">
-    <span>Карта</span><span>→</span>
+   <div class="pay-option" onclick="choosePay('card',this)">
+    <span>Банковская карта</span><span>→</span>
    </div>
    <div class="pay-option disabled">
     <span>СБП</span><span>Скоро</span>
    </div>
-   <p class="form-note">Демонстрационный сайт: настоящая оплата не подключена. Не вводите данные банковской карты.</p>
-   <button class="gold-button" onclick="finishOrder()">ПОДТВЕРДИТЬ ЗАКАЗ</button>
+
+   <div id="cardForm" class="hidden">
+    <div class="demo-warning">
+     ДЕМО-ОПЛАТА. Это визуальная имитация платежа. Не вводите настоящие банковские реквизиты. Поля принимают тестовый текст, данные не отправляются и не сохраняются.
+    </div>
+    <div class="card-form">
+     <label>НОМЕР КАРТЫ
+      <input id="cardNumber" type="text" placeholder="Любой тестовый номер" autocomplete="off">
+     </label>
+     <label>ИМЯ ВЛАДЕЛЬЦА
+      <input id="cardName" type="text" placeholder="TEST USER" autocomplete="off">
+     </label>
+     <div class="card-row">
+      <label>СРОК ДЕЙСТВИЯ
+       <input id="cardExpiry" type="text" placeholder="MM/YY" autocomplete="off">
+      </label>
+      <label>CVV
+       <input id="cardCvv" type="text" placeholder="Любые символы" autocomplete="off">
+      </label>
+     </div>
+    </div>
+   </div>
+
+   <button class="gold-button" id="payButton" onclick="confirmPayment()">ПОДТВЕРДИТЬ ЗАКАЗ</button>
+  </div>
+
+  <div id="processingStep" class="hidden processing">
+   <div class="loader"></div>
+   <h2>ОБРАБОТКА ОПЛАТЫ</h2>
+   <p class="form-note">Пожалуйста, подождите...</p>
   </div>
 
   <div id="successStep" class="hidden success">
    <div class="check">✓</div>
-   <h2>ЗАКАЗ ОФОРМЛЕН</h2>
-   <p>Ожидайте, ваш заказ приедет в течение 30 минут.</p>
-   <p class="form-note">Это демонстрационное подтверждение. Реальная доставка не подключена.</p>
+   <h2 id="successTitle">ОПЛАТА УСПЕШНА</h2>
+   <p id="successMessage">Ваш заказ принят.</p>
+   <p class="form-note">Демонстрационная операция. Реальное списание денег не выполнялось.</p>
    <button class="gold-button" onclick="closeCheckout();showPage('home')">НА ГЛАВНУЮ</button>
   </div>
+
  </div>
 </section>
 
@@ -385,32 +327,38 @@ footer{padding:35px 6%;color:#8e817c;font-size:10px;letter-spacing:2px;display:f
 </footer>
 
 <script>
-const dishes = [
- {name:"СТЕЙК, КОТОРОГО ЕЩЁ НЕ БЫЛО",img:"stakeosnova.jpg",featured:true},
- {name:"АСАДО СТЕЙК",img:"stake02.jpg"},
- {name:"МАЧО РИБАЙ СТЕЙК",img:"stake03.jpg"},
- {name:"ПИКАНЬЯ СТЕЙК",img:"stake04.jpg"},
- {name:"МАРУЧО СТЕЙК",img:"stake05.jpg"},
- {name:"КОВБОЙ СТЕЙК",img:"stake06.jpg"},
- {name:"ФИЛЕ СТЕЙК",img:"stake07.jpg"},
- {name:"ФИЛЕ ПРАЙМ СТЕЙК",img:"stake08.jpg"},
- {name:"РИБАЙ СТЕЙК RUSSO",img:"stake09.jpg"},
- {name:"НЬЮ-ЙОРК СТЕЙК",img:"stake10.jpg"},
- {name:"МАЧЕТЕ СТЕЙК",img:"stake11.jpg"}
+const dishes=[
+ {name:"СТЕЙК, КОТОРОГО ЕЩЁ НЕ БЫЛО",img:"stakeosnova.jpg",price:3590},
+ {name:"АСАДО СТЕЙК",img:"stake02.jpg",price:1890},
+ {name:"МАЧО РИБАЙ СТЕЙК",img:"stake03.jpg",price:3290},
+ {name:"ПИКАНЬЯ СТЕЙК",img:"stake04.jpg",price:2290},
+ {name:"МАРУЧО СТЕЙК",img:"stake05.jpg",price:2590},
+ {name:"КОВБОЙ СТЕЙК",img:"stake06.jpg",price:3690},
+ {name:"ФИЛЕ СТЕЙК",img:"stake07.jpg",price:2790},
+ {name:"ФИЛЕ ПРАЙМ СТЕЙК",img:"stake08.jpg",price:3390},
+ {name:"РИБАЙ СТЕЙК RUSSO",img:"stake09.jpg",price:2990},
+ {name:"НЬЮ-ЙОРК СТЕЙК",img:"stake10.jpg",price:2690},
+ {name:"МАЧЕТЕ СТЕЙК",img:"stake11.jpg",price:2490}
 ];
 
 let cart=[];
 let currentDish=0;
-let payment="При получении";
+let payment="cash";
+let processingTimer=null;
 
+const money=n=>n.toLocaleString('ru-RU')+' ₽';
 const grid=document.getElementById('menuGrid');
+
 dishes.forEach((dish,i)=>{
  const card=document.createElement('article');
- card.className='dish'+(dish.featured?' featured-dish':'');
+ card.className='dish'+(i===0?' featured-dish':'');
  card.innerHTML=`
   <div class="dish-image"><img src="${dish.img}" alt="${dish.name}" loading="lazy"></div>
   <div class="dish-meta">
-   <div class="dish-name">${dish.name}</div>
+   <div>
+    <div class="dish-name">${dish.name}</div>
+    <div class="dish-price">${money(dish.price)}</div>
+   </div>
    <div class="dish-index">${String(i+1).padStart(2,'0')}</div>
   </div>
   <div class="dish-hint">ПОДРОБНЕЕ О БЛЮДЕ ↗</div>`;
@@ -442,6 +390,7 @@ function openDish(i){
  document.getElementById('detailTitle').textContent=d.name;
  document.getElementById('detailPhoto').src=d.img;
  document.getElementById('detailBg').style.backgroundImage=`url("${d.img}")`;
+ document.getElementById('detailPrice').textContent=money(d.price);
  document.getElementById('detailAdd').onclick=()=>addToCart(i);
  showPage('detailPage');
 }
@@ -452,28 +401,36 @@ function addToCart(i){
  updateCart();
  openCart();
 }
+function getTotal(){
+ return cart.reduce((sum,item)=>sum+dishes[item.index].price*item.qty,0);
+}
 function updateCart(){
  const count=cart.reduce((s,x)=>s+x.qty,0);
  document.getElementById('cartCount').textContent=count;
  const area=document.getElementById('cartItems');
  if(!cart.length){
   area.innerHTML='<p class="form-note">Пока здесь ничего нет.</p>';
-  return;
+ }else{
+  area.innerHTML='';
+  cart.forEach(item=>{
+   const d=dishes[item.index];
+   const line=document.createElement('div');
+   line.className='cart-line';
+   line.innerHTML=`
+    <div>
+     <div class="cart-line-name">${d.name}</div>
+     <div class="cart-line-price">${money(d.price*item.qty)}</div>
+    </div>
+    <div class="quantity">
+     <button onclick="changeQty(${item.index},-1)">−</button>
+     <span>${item.qty}</span>
+     <button onclick="changeQty(${item.index},1)">+</button>
+    </div>`;
+   area.appendChild(line);
+  });
  }
- area.innerHTML='';
- cart.forEach(item=>{
-  const d=dishes[item.index];
-  const line=document.createElement('div');
-  line.className='cart-line';
-  line.innerHTML=`
-   <div>${d.name}</div>
-   <div class="quantity">
-    <button onclick="changeQty(${item.index},-1)">−</button>
-    <span>${item.qty}</span>
-    <button onclick="changeQty(${item.index},1)">+</button>
-   </div>`;
-  area.appendChild(line);
- });
+ document.getElementById('cartTotal').textContent=money(getTotal());
+ document.getElementById('paymentTotal').textContent=money(getTotal());
 }
 function changeQty(i,delta){
  const item=cart.find(x=>x.index===i);
@@ -486,15 +443,36 @@ function openCart(){
  updateCart();
  document.getElementById('cartPanel').classList.add('show');
 }
-function closeCart(){document.getElementById('cartPanel').classList.remove('show')}
+function closeCart(){
+ document.getElementById('cartPanel').classList.remove('show');
+}
 function startDelivery(){
- closeMenu();closeCart();
- document.getElementById('addressStep').classList.remove('hidden');
- document.getElementById('paymentStep').classList.add('hidden');
- document.getElementById('successStep').classList.add('hidden');
+ closeMenu();
+ closeCart();
+ resetCheckout();
  document.getElementById('checkoutPanel').classList.add('show');
 }
-function closeCheckout(){document.getElementById('checkoutPanel').classList.remove('show')}
+function resetCheckout(){
+ clearTimeout(processingTimer);
+ ['addressStep','paymentStep','processingStep','successStep'].forEach(id=>{
+  document.getElementById(id).classList.add('hidden');
+ });
+ document.getElementById('addressStep').classList.remove('hidden');
+ document.getElementById('cardForm').classList.add('hidden');
+ document.getElementById('cardNumber').value='';
+ document.getElementById('cardName').value='';
+ document.getElementById('cardExpiry').value='';
+ document.getElementById('cardCvv').value='';
+ payment='cash';
+}
+function closeCheckout(){
+ clearTimeout(processingTimer);
+ document.getElementById('checkoutPanel').classList.remove('show');
+}
+function backToAddress(){
+ document.getElementById('paymentStep').classList.add('hidden');
+ document.getElementById('addressStep').classList.remove('hidden');
+}
 function toPayment(){
  const ids=['city','street','flat','entrance','floor'];
  for(const id of ids){
@@ -506,20 +484,52 @@ function toPayment(){
  }
  document.getElementById('addressStep').classList.add('hidden');
  document.getElementById('paymentStep').classList.remove('hidden');
+ updateCart();
 }
 function choosePay(value,element){
  payment=value;
  document.querySelectorAll('.pay-option').forEach(x=>x.classList.remove('selected'));
  element.classList.add('selected');
-}
-function finishOrder(){
- if(payment==='Карта'){
-  alert('Оплата картой пока доступна только как демонстрация. Не вводите настоящие реквизиты.');
+ const cardForm=document.getElementById('cardForm');
+ const button=document.getElementById('payButton');
+ if(value==='card'){
+  cardForm.classList.remove('hidden');
+  button.textContent='ОПЛАТИТЬ';
+ }else{
+  cardForm.classList.add('hidden');
+  button.textContent='ПОДТВЕРДИТЬ ЗАКАЗ';
  }
- document.getElementById('paymentStep').classList.add('hidden');
- document.getElementById('successStep').classList.remove('hidden');
- cart=[];
- updateCart();
+}
+function confirmPayment(){
+ if(payment==='card'){
+  // Значения полей намеренно не считываются и не отправляются.
+  // Форма является только визуальной демонстрацией.
+  document.getElementById('paymentStep').classList.add('hidden');
+  document.getElementById('processingStep').classList.remove('hidden');
+
+  processingTimer=setTimeout(()=>{
+   document.getElementById('processingStep').classList.add('hidden');
+   document.getElementById('successStep').classList.remove('hidden');
+   document.getElementById('successTitle').textContent='ОПЛАТА УСПЕШНА';
+   document.getElementById('successMessage').textContent='Демонстрационный платёж успешно завершён. Ваш заказ принят!';
+   clearCardFields();
+   cart=[];
+   updateCart();
+  },2200);
+ }else{
+  document.getElementById('paymentStep').classList.add('hidden');
+  document.getElementById('successStep').classList.remove('hidden');
+  document.getElementById('successTitle').textContent='ЗАКАЗ ПРИНЯТ';
+  document.getElementById('successMessage').textContent='Ожидайте, ваш заказ приедет в течение 30 минут.';
+  cart=[];
+  updateCart();
+ }
+}
+function clearCardFields(){
+ document.getElementById('cardNumber').value='';
+ document.getElementById('cardName').value='';
+ document.getElementById('cardExpiry').value='';
+ document.getElementById('cardCvv').value='';
 }
 updateCart();
 </script>

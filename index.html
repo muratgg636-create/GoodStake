@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -18,12 +19,12 @@ button,input{font:inherit}
 button{cursor:pointer}
 header{
  position:absolute;z-index:20;top:0;left:0;width:100%;
- padding:28px 5%;display:flex;justify-content:space-between;align-items:center
+ padding:28px 5%;display:flex;justify-content:flex-end;align-items:center
 }
 .brand{cursor:pointer}
 .brand-name{font:600 34px 'Cormorant Garamond',serif;letter-spacing:5px}
 .brand-sub{font-size:9px;letter-spacing:2px;color:#d0b9a9;margin-top:3px}
-.menu-toggle{background:none;border:0;width:42px;height:36px;display:flex;flex-direction:column;justify-content:center;gap:7px}
+.menu-toggle{background:none;border:0;width:42px;height:36px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:7px;margin-left:auto;padding:0}
 .menu-toggle span{height:1px;background:white;width:32px;display:block}
 header .brand{display:none}
 
@@ -35,8 +36,8 @@ header .brand{display:none}
 }
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,5,9,.65),transparent 65%)}
 .hero-content{position:relative;z-index:1;max-width:900px}
-.hero-brand-name{font:600 clamp(65px,10vw,115px)/.9 'Cormorant Garamond',serif;letter-spacing:5px}
-.hero-brand-sub{font-size:12px;line-height:1.7;letter-spacing:2px;color:#d0b9a9;margin-top:15px;max-width:280px}
+.hero-brand-name{font:600 clamp(55px,7vw,85px)/.9 'Cormorant Garamond',serif;letter-spacing:4px}
+.hero-brand-sub{font-size:18px;line-height:1.5;letter-spacing:1.5px;color:#d0b9a9;margin-top:12px;max-width:350px}
 .eyebrow,.section-kicker{font-size:10px;letter-spacing:4px;color:#d7bca9}
 .hero h1{font:400 clamp(54px,9vw,120px)/.85 'Cormorant Garamond',serif;margin:20px 0 0;letter-spacing:-2px}
 .hero-note{margin-top:24px;color:#e3d2c8;font-size:12px;letter-spacing:2px}
@@ -127,7 +128,8 @@ footer{padding:35px 6%;color:#8e817c;font-size:10px;letter-spacing:2px;display:f
 @keyframes spin{to{transform:rotate(360deg)}}
 .processing h2{font:400 36px 'Cormorant Garamond',serif}
 @media(max-width:700px){
- header{padding:22px 6%}.brand-name{font-size:28px}
+ header{padding:22px 6%;justify-content:flex-end}
+ .brand-name{font-size:28px}
  .hero{min-height:90vh;padding-bottom:13%}
  .section{padding:75px 6%}.section-top{margin-bottom:35px}
  .menu-grid{grid-template-columns:1fr;gap:35px}
@@ -147,8 +149,8 @@ footer{padding:35px 6%;color:#8e817c;font-size:10px;letter-spacing:2px;display:f
  .form-grid .wide{grid-column:auto}
  .cart-panel,.checkout-panel{padding:25px 6%}
  .panel-title{font-size:42px}
- .hero-brand-name{font-size:65px}
- .hero-brand-sub{font-size:10px}
+ .hero-brand-name{font-size:52px;letter-spacing:3px}
+ .hero-brand-sub{font-size:16px;line-height:1.5;letter-spacing:1px;max-width:300px}
 }
 </style>
 </head>
